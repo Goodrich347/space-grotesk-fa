@@ -10,7 +10,7 @@ from fontTools.designspaceLib import DesignSpaceDocument, AxisDescriptor, Source
 from fontTools.ttLib.removeOverlaps import removeOverlaps
 from glyphs import design
 import numpy as np
-FAMILY='Space Grotesk FA'; PS='SpaceGroteskFA'; VERSION='1.000'
+FAMILY='Space Grotesk FA'; PS='SpaceGroteskFA'; VERSION='1.001'
 HERE=os.path.dirname(os.path.abspath(__file__))
 SRC=f'{HERE}/upstream/SpaceGrotesk[wght].ttf'; B=f'{HERE}/build'; OUT=os.path.join(os.path.dirname(HERE),'fonts')
 os.makedirs(B,exist_ok=True)
@@ -163,7 +163,13 @@ def fea(i):
     K=[]
     for k,v in list(RIGHT.items())+list(G_.items()): K.append(f"@{k}=[{' '.join(N(x) for x in v)}];")
     keep=[(a[0],a[1],KERN[i][j][2]) for j,a in enumerate(KERN[0]) if KERN[0][j][2] or KERN[1][j][2]]
-    L+=K; L.append('feature kern { lookupflag IgnoreMarks; '+' '.join(f'pos @{a} @{b} <{k} 0 {k} 0>;' for a,b,k in keep)+'} kern;')
+    # heh before a zero-width non-joiner (چهره‌پرداز). HarfBuzz skips the ZWNJ and matches the
+    # letter after it; engines that keep the ZWNJ match the second rule. Never both.
+    hk=[34,30][i]; heh=['heh','hehae','hehhz','tehm']
+    K.append(f"@HEH=[{' '.join(N(x+f) for x in heh for f in F2)}];")
+    keep+=[('HEH',k,hk) for k in G_]
+    zw=f"pos @HEH [{N('zwnj')}] <{hk} 0 {hk} 0>;"
+    L+=K; L.append('feature kern { lookupflag IgnoreMarks; '+' '.join(f'pos @{a} @{b} <{k} 0 {k} 0>;' for a,b,k in keep)+zw+'} kern;')
     P=['feature mark {']
     for b in dict.fromkeys(bases):
         g=o[b]; P.append(f"pos base {N(b)} <anchor {round(g.a['top'][0])} {round(g.a['top'][1])}> mark @TOP <anchor {round(g.a['bottom'][0])} {round(g.a['bottom'][1])}> mark @BOT;")

@@ -24,7 +24,7 @@
 
 - برای تیتر، برندینگ و رابط کاربری مناسب‌تر است تا متن‌های بلند.
 - هینتینگ دستی ندارد و در اندازه‌های خیلی کوچک روی ویندوز ممکن است کمی تار دیده شود.
-- با HarfBuzz و Chromium آزمایش شده؛ در Photoshop، Illustrator و Word هنوز آزمایش نشده است.
+- با HarfBuzz، Chromium و InDesign آزمایش شده؛ در Photoshop، Illustrator و Word هنوز آزمایش نشده است.
 
 </div>
 
@@ -36,7 +36,7 @@ An unofficial Persian/Arabic extension of [Space Grotesk](https://github.com/flo
 - Full Persian and Arabic alphabets, plus Kurdish ڤ ڕ ڵ ۆ ێ ە
 - Persian and Arabic digits with tabular figures (`tnum`), vowel marks, lam-alef ligatures, kerning
 
-Known limits: best for headlines, branding and UI; no manual hinting; tested with HarfBuzz and Chromium only.
+Known limits: best for headlines, branding and UI; no manual hinting; tested with HarfBuzz, Chromium and InDesign, not yet with Photoshop, Illustrator or Word.
 
 ### CSS
 

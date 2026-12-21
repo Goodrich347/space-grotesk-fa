@@ -10,7 +10,7 @@ def design(t):
     v,h=L(60,118),L(54,102); hb=h/2; V=v/2
     A=700; TH=L(352,368); D=-200; Db=D+hb; Dd=-284+hb
     SB=L(78,62); SR=L(58,46); r1=L(92,104); RB=L(150,165)
-    d1,d2=L(104,154),L(98,134); dg=L(26,17); GAP=L(58,44)
+    d1,d2=L(104,154),L(98,128); dg=L(24,14); GAP=L(58,44)
     out={}
     def S(g,nodes,closed=False,c0='b',c1='b',v_=None,h_=None,k=K): g.c+=stroke(nodes,v_ or v,h_ or h,closed,c0,c1,k)
     def base(g,x0,x1): S(g,[(x0,hb),(x1,hb)])
@@ -36,7 +36,7 @@ def design(t):
     g=reg('beh',G(W)); S(g,[(xr,TH),(xr,hb,RB),(xl,hb,RB),(xl,TH)]); an(g,W/2,TH-L(40,20),0)
     g=reg('beh.fina',G(W+L(60,50))); S(g,[(xr,TH),(xr,hb,r1),(xl,hb,RB),(xl,TH)]); entry(g,xr-r1); st_(g,xr); an(g,(xl+xr)/2,TH-L(40,20))
     g=reg('beh.init',G(L(268,298))); x=g.adv-SB-V; tooth(g,x); an(g,x-L(4,0),TH)
-    g=reg('beh.medi',G(L(272,320))); x=g.adv-L(112,124); tooth(g,x); st_(g,x); base(g,-E_,g.adv+E_); an(g,x-L(6,18),TH)
+    g=reg('beh.medi',G(L(274,328))); x=g.adv-L(112,126); tooth(g,x); st_(g,x); base(g,-E_,g.adv+E_); an(g,x-L(6,18),TH)
     # ---------- noon bowl
     BW=L(420,436)
     def bowl(g,xr,top,w=None,lt=None,bot=None): 
